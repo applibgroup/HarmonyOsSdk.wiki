@@ -70,7 +70,35 @@ jobs:
 
 ```xml 
 apply plugin: 'org.sonarqube'
+apply plugin: 'checkstyle'
 
+
+allprojects {
+    repositories {
+        maven {
+            url 'https://mirrors.huaweicloud.com/repository/maven/'
+        }
+        maven {
+            url 'https://developer.huawei.com/repo/'
+        }
+        jcenter()
+    }
+    task checkstyle(type: Checkstyle) {
+       showViolations = true
+       configFile file("huawei/config/checkstyle.xml")
+  
+       source 'entry/src/main/java'
+       source 'circularprogressview/src/main/java'
+       include '**/*.java'
+  
+       // empty classpath
+       classpath = files()
+	}
+}
+
+checkstyle {
+	toolVersion "8.43"
+}
 
 sonarqube {
   properties {
